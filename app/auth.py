@@ -8,7 +8,10 @@ from .database import SessionLocal
 from .models import User
 
 # Secret key (in production, keep this secure)
-SECRET_KEY = "supersecretkey"
+from dotenv import load_dotenv
+import os
+load_dotenv()
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
