@@ -35,7 +35,7 @@ def register(user: UserCreate, db: Session = Depends(get_db)):
         username=user.username,
         email=user.email,
         hashed_password=hash_password(user.password),
-        is_admin=True   # Keep normal users non-admin
+        is_admin=False   # Keep normal users non-admin
     )
 
     db.add(new_user)
